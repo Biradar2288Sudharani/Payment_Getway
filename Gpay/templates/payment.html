@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GPay Payment Gateway</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <h2>Pay ₹{{ amount|floatformat:-2 }}</h2>
+
+  {% if error %}
+  <p style="color:red;">Error: {{ error }}</p>
+  {% endif %}
+
+  <form>
+    <script
+      src="https://checkout.razorpay.com/v1/checkout.js"
+      data-key="{{ razorpay_key }}"
+      data-amount="{{ amount }}"
+      data-currency="{{ currency }}"
+      data-order_id="{{ order_id }}"
+      data-buttontext="Pay with GPay / Razorpay"
+      data-name="Sudharani Demo Store"
+      data-description="Test Transaction"
+      data-theme.color="#528FF0">
+    </script>
+  </form>
+</body>
+</html>

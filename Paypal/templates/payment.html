@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayPal Payment</title>
+</head>
+<body style="text-align:center; margin-top:100px;">
+
+  <h2>Pay with PayPal</h2>
+  <div id="paypal-button-container"></div>
+
+  <!-- ✅ Correct PayPal JavaScript SDK -->
+  <script src="https://www.paypal.com/sdk/js?client-id=Afx6yM2uVqfiacL-gv4sIDjVL-8sIjUbff_JUtDjo5tdy_g2-xXlYuAtAt1R_Ka3wBkNgXe-hzh-ngSj&currency=USD"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        if (typeof paypal === "undefined") {
+            document.body.innerHTML += "<p style='color:red;'>❌ PayPal SDK failed to load. Please check Client ID.</p>";
+        } else {
+            paypal.Buttons({
+                style: {
+                    color: 'blue',
+                    shape: 'pill',
+                    label: 'pay',
+                },
+                createOrder: function(data, actions) {
+                    return actions.order.create({
+                        purchase_units: [{
+                            amount: { value: '10.00' }
+                        }]
+                    });
+                },
+                onApprove: function(data, actions) {
+                    return actions.order.capture().then(function(details) {
+                        alert('✅ Transaction completed by ' + details.payer.name.given_name);
+                    });
+                }
+            }).render('#paypal-button-container');
+        }
+    });
+  </script>
+</body>
+</html>
